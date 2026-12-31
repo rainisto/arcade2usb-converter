@@ -26,12 +26,14 @@ static const uint8_t _hidReportDescriptor[] PROGMEM = {
     0xa1, 0x02,                 // COLLECTION (Application)
       0x85, JOYSTICK_REPORT_ID, // Report ID
       0x75, 0x08,               // REPORT_SIZE (8)
-      0x95, 0x02,               // REPORT_COUNT (2)
+      0x95, 0x04,               // REPORT_COUNT (4)
       0x26, 0xff, 0x00,         // LOGICAL_MAXIMUM (255)
       0x35, 0x00,               // Physical min (0)
       0x46, 0xff, 0x00,         // Physical max (255)      
       0x09, 0x30,               // USAGE (x)
       0x09, 0x31,               // USAGE (y)
+      0x09, 0x32,               // USAGE (z)  - axis a2, always centred (see usb_update)
+      0x09, 0x33,               // USAGE (rx) - axis a3, always centred (see usb_update)
       0x81, 0x02,               // Input (Data,Var,Abs,NWrp,Lin,Pref,NNul,Bit)
 
       0x65, 0x00,               // Unit (none)
@@ -104,12 +106,16 @@ void Joystick_::button_press(uint16_t b)
 void Joystick_::usb_update()
 {
   // only send usb data if needed..
-  uint8_t m[5];
+  uint8_t m[7];
   m[0] = _x_axis;
   m[1] = _y_axis;
-  m[2] = _buttons & 0xff;
-  m[3] = _buttons >> 8;
-  m[4] = 0x0;
+  // The gamecontrollerdb entry for our VID/PID maps the right stick to a2/a3.
+  // Without these axes left/right acts as up/down in the THEA1200 carousel.
+  m[2] = 0x7f;
+  m[3] = 0x7f;
+  m[4] = _buttons & 0xff;
+  m[5] = _buttons >> 8;
+  m[6] = 0x0;
     
   HID().SendReport(JOYSTICK_REPORT_ID,m,sizeof(m));
 }
