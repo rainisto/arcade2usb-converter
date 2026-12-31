@@ -12,3 +12,6 @@
 
 ** v1.2 - 7 June 2020
  + Added support for Sega Megadrive Converter
+
+** v1.3 - 31 December 2026
+ + Added THEA1200 support: two always-centred axes in the HID report fix left/right in the carousel

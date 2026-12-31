@@ -12,6 +12,9 @@
  *  Release date: 2023-11-04
  *
  *  Written & released by Jonni Rainisto (rainisto@iki.fi)
+ *
+ *  Version 1.3 (THEA1200 support)
+ *  Release date: 2026-12-31
  *  
  *  Licensed under the MIT License. See LICENSE file in the project root for full license information.  
  */
