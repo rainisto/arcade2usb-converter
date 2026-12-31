@@ -119,10 +119,10 @@ void loop() {
     // see documentation to use other device
     if (counter == 1) {
       value = 0;
-      EEPROM.write(0, 0);
+      EEPROM.update(0, 0);
     } else if (counter == 3) {
       value = 1;
-      EEPROM.write(0, 1);
+      EEPROM.update(0, 1);
     }
   }
 
