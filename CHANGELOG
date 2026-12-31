@@ -12,3 +12,6 @@
 
 ** v1.2 - 7 June 2020
  + Added support for Sega Megadrive Converter
+
+** v1.3 - 31 December 2026
+ + Added THEA1200 support (fixes left/right acting as up/down in the carousel)

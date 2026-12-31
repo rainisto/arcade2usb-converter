@@ -7,6 +7,9 @@
  * Release date: 2019-04-19
  *  
  * Written & released by M.F. Wieland (TSB)
+ *
+ * Version 1.3 (THEA1200 support)
+ * Release date: 2026-12-31
  *  
  *  Licensed under the MIT License. See LICENSE file in the project root for full license information.  
  */
